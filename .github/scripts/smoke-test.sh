@@ -3,6 +3,9 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+echo "Checking interactive Zsh configuration"
+zsh -ic 'source "$1"' zsh "$script_dir/test-zsh.zsh"
+
 nvim_config="$HOME/.config/nvim"
 nvim_assert="$script_dir/nvim-assert.lua"
 tmux_config="$HOME/.config/tmux/tmux.conf"

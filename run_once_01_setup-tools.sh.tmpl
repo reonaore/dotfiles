@@ -2,10 +2,6 @@
 
 set -euo pipefail
 
-if [ ! -d ~/.local/share/zinit/zinit.git ]; then
-    git clone https://github.com/zdharma-continuum/zinit.git ~/.local/share/zinit/zinit.git
-fi
-
 # if mise is not installed, install it
 if ! command -v mise >/dev/null 2>&1; then
     curl https://mise.run | sh

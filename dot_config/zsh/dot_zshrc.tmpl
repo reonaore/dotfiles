@@ -7,7 +7,35 @@ if [[ -n "$brew_bin" ]] && brew_env=$("$brew_bin" shellenv zsh) && brew_prefix=$
 fi
 unset brew_bin brew_env brew_prefix
 {{ end }}
-source $ZDOTDIR/zinit
+# Use Emacs editing in insert mode and keep vi command mode on Esc.
+bindkey -N viins emacs
+bindkey -v
+bindkey -M viins '^[' vi-cmd-mode  # Esc
+KEYTIMEOUT=10
+bindkey -M viins '^P' up-history    # Ctrl+P: recall the previous command
+bindkey -M viins '^N' down-history  # Ctrl+N: recall the next command
+for key in '^[[A' '^[OA'; do  # Up Arrow (↑) in normal and application cursor modes
+  bindkey -M viins "$key" history-beginning-search-backward
+done
+for key in '^[[B' '^[OB'; do  # Down Arrow (↓) in normal and application cursor modes
+  bindkey -M viins "$key" history-beginning-search-forward
+done
+unset key
+
+# Set the cursor while editing, then restore the terminal default for commands.
+autoload -Uz add-zle-hook-widget
+_vi_cursor() {
+  case $KEYMAP in
+    main|viins) print -rn -- $'\e[6 q' ;;  # Insert mode: vertical bar (│)
+    vicmd)      print -rn -- $'\e[2 q' ;;  # Esc enters command mode: block (█)
+  esac
+}
+_vi_cursor_reset() {
+  print -rn -- $'\e[0 q'  # Restore the terminal's default cursor
+}
+add-zle-hook-widget line-init _vi_cursor
+add-zle-hook-widget keymap-select _vi_cursor
+add-zle-hook-widget line-finish _vi_cursor_reset
 
 # CDR settings
 if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]]; then
@@ -20,7 +48,7 @@ if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]
 fi
 
 # completion
-autoload -Uz compinit && compinit -C
+autoload -Uz compinit && compinit
 zstyle ':completion:*' completer _complete _correct
 zstyle ':completion:*' menu select interactive
 zstyle ':completion:*:rm:*' menu false
@@ -28,11 +56,6 @@ zstyle ':completion:*:default' list-colors
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.cache/zsh
-
-ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-ZSH_AUTOSUGGEST_MANUAL_REBIND=true
-ZSH_AUTOSUGGEST_STRATEGY=(history)
-ZSH_HIGHLIGHT_MAXLENGTH=256
 
 # History
 export HISTSIZE=1000
@@ -51,25 +74,9 @@ PS1='[%B%F{cyan}%n%f%b@%m %B%F{green}%~%f%b %F{red}${_git_prompt_info}%f]
 
 # Alias
 alias vim='nvim'
+alias k='kubectl'
 alias fzf='fzf-tmux -p 80% --border'
-ghub() {
-  local repo
-  repo=$(ghq list | fzf --reverse --query="${1:-}" --select-1 --exit-0) || return
-  hub browse "$(echo "$repo" | cut -d '/' -f2,3)"
-}
-
-gi() {
-  local repo
-  repo=$(ghq list | fzf --reverse --query="${1:-}" --select-1 --exit-0) || return
-  cd "$(ghq root)/$repo"
-}
-# alias gsw='(){gb | fzf --reverse | cut -b 3- | xargs git switch}'
-unalias gsw 2>/dev/null
-gsw() {
-  gb | fzf --reverse --query="${1:-}" --select-1 --exit-0 | cut -b 3- | xargs git switch
-}
-
-alias pr='gh pr view -w'
+source "$ZDOTDIR/git_aliases.zsh"
 
 {{ if eq .chezmoi.os "darwin" }}
 
@@ -88,4 +95,5 @@ alias ff='find_in_files'
 eval "$(~/.local/bin/mise activate zsh)"
 
 source $ZDOTDIR/functions
+source "$ZDOTDIR/autosuggestions.zsh"
 source $ZDOTDIR/profile
