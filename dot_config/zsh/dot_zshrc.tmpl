@@ -77,6 +77,8 @@ alias vim='nvim'
 alias k='kubectl'
 alias fzf='fzf-tmux -p 80% --border'
 source "$ZDOTDIR/git_aliases.zsh"
+alias ta='tmux attach-session'
+alias ts='tmux new-session -s'
 
 {{ if eq .chezmoi.os "darwin" }}
 
@@ -98,3 +100,7 @@ source $ZDOTDIR/functions
 source "$ZDOTDIR/highlighting.zsh"
 source "$ZDOTDIR/autosuggestions.zsh"
 source $ZDOTDIR/profile
+
+if command -v lsd >/dev/null 2>&1; then
+  alias ls='lsd'
+fi
