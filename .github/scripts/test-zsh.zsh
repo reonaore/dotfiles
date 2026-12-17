@@ -42,6 +42,7 @@ gau
 gcn! -q
 expect "$(git log -1 --format=%s)" amended
 expect "$(git show HEAD:tracked)" $'initial\nupdated'
+expect "$(glo -1)" "$(git log --oneline --decorate -1)"
 expect "$aliases[gcp]" 'git cherry-pick'
 print staged >> tracked
 git add tracked
