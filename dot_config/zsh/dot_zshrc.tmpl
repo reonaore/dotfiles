@@ -17,6 +17,21 @@ for key in '^[[B' '^[OB'; do
 done
 unset key
 
+# Set the cursor while editing, then restore the terminal default for commands.
+autoload -Uz add-zle-hook-widget
+_vi_cursor() {
+  case $KEYMAP in
+    main|viins) print -rn -- $'\e[6 q' ;;
+    vicmd)      print -rn -- $'\e[2 q' ;;
+  esac
+}
+_vi_cursor_reset() {
+  print -rn -- $'\e[0 q'
+}
+add-zle-hook-widget line-init _vi_cursor
+add-zle-hook-widget keymap-select _vi_cursor
+add-zle-hook-widget line-finish _vi_cursor_reset
+
 # CDR settings
 if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]]; then
     autoload -Uz chpwd_recent_dirs cdr add-zsh-hook

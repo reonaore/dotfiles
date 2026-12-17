@@ -41,6 +41,7 @@ This configuration uses no Zsh plugins. Zsh provides native vi
 editing, completion, and prefix history search with Up and Down. Use Ctrl-R
 for fuzzy history search and Ctrl-U for recent directories.
 
+The cursor is a vertical bar in vi insert mode and a block in command mode.
 In vi insert mode, typing at the end of the line shows a gray suggestion from
 the most recent matching history entry. Press Ctrl-E or Right Arrow to accept
 it without running the command, or Esc to dismiss it and enter vi command mode.

@@ -11,6 +11,10 @@ expect() {
 expect "${+functions[zinit]}" 0
 expect "${+functions[_zsh_autosuggest_start]}" 0
 expect "${_comps[git]}" _git
+expect "$(KEYMAP=main _vi_cursor)" $'\e[6 q'
+expect "$(KEYMAP=viins _vi_cursor)" $'\e[6 q'
+expect "$(KEYMAP=vicmd _vi_cursor)" $'\e[2 q'
+expect "$(_vi_cursor_reset)" $'\e[0 q'
 expect "$(bindkey -lL main)" 'bindkey -A viins main'
 expect "$(bindkey -M viins '^R')" '"^R" fzf-history-selection'
 expect "$(bindkey -M viins '^U')" '"^U" fzf-cdr'
