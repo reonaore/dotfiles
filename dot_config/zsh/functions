@@ -9,7 +9,7 @@ function fzf-cdr () {
   fi
 }
 zle -N fzf-cdr
-bindkey '^U' fzf-cdr
+bindkey '^U' fzf-cdr  # Ctrl+U: search recent directories
 
 function fzf-history-selection() {
   BUFFER=`fc -rln 1 | awk '!a[$0]++' | fzf --reverse --query "$LBUFFER"`
@@ -18,7 +18,7 @@ function fzf-history-selection() {
 }
 
 zle -N fzf-history-selection
-bindkey '^R' fzf-history-selection
+bindkey '^R' fzf-history-selection  # Ctrl+R: search command history
 
 function find_in_files {
     local rg_prefix="rg --column --line-number --no-heading --color=always --smart-case "

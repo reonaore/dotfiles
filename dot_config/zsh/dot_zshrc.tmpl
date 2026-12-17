@@ -9,12 +9,12 @@ unset brew_bin brew_env brew_prefix
 {{ end }}
 bindkey -v
 KEYTIMEOUT=10
-bindkey -M viins '^P' up-history
-bindkey -M viins '^N' down-history
-for key in '^[[A' '^[OA'; do
+bindkey -M viins '^P' up-history    # Ctrl+P: recall the previous command
+bindkey -M viins '^N' down-history  # Ctrl+N: recall the next command
+for key in '^[[A' '^[OA'; do  # Up Arrow (↑) in normal and application cursor modes
   bindkey -M viins "$key" history-beginning-search-backward
 done
-for key in '^[[B' '^[OB'; do
+for key in '^[[B' '^[OB'; do  # Down Arrow (↓) in normal and application cursor modes
   bindkey -M viins "$key" history-beginning-search-forward
 done
 unset key
@@ -23,12 +23,12 @@ unset key
 autoload -Uz add-zle-hook-widget
 _vi_cursor() {
   case $KEYMAP in
-    main|viins) print -rn -- $'\e[6 q' ;;
-    vicmd)      print -rn -- $'\e[2 q' ;;
+    main|viins) print -rn -- $'\e[6 q' ;;  # Insert mode: vertical bar (│)
+    vicmd)      print -rn -- $'\e[2 q' ;;  # Esc enters command mode: block (█)
   esac
 }
 _vi_cursor_reset() {
-  print -rn -- $'\e[0 q'
+  print -rn -- $'\e[0 q'  # Restore the terminal's default cursor
 }
 add-zle-hook-widget line-init _vi_cursor
 add-zle-hook-widget keymap-select _vi_cursor
