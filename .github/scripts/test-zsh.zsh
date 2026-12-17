@@ -17,7 +17,11 @@ expect "$(bindkey -M viins '^U')" '"^U" fzf-cdr'
 expect "$(bindkey -M viins '^[[A')" '"^[[A" history-beginning-search-backward'
 expect "$(bindkey -M viins '^[[B')" '"^[[B" history-beginning-search-forward'
 expect "$aliases[gst]" 'git status'
-for helper in gsw ghub gi find_in_files; do
+expect "$aliases[k]" kubectl
+expect "$aliases[gpf]" 'git push --force-with-lease --force-if-includes'
+expect "$aliases[gclean]" 'git clean --interactive -d'
+expect "$aliases[grhh]" 'git reset --hard'
+for helper in gpsup gswm gbda gsw ghub gi find_in_files; do
   expect "${+functions[$helper]}" 1
 done
 
@@ -37,9 +41,26 @@ git add tracked
 print dirty >> tracked
 touch other
 expect "$(_git_prompt_status)" '(main *+%)'
-git stash push -qu
+gstu -q
+expect "$(gss)" ''
+gstp -q
+expect "$(gss)" $' M tracked\n?? other'
+gstu -q
 expect "$(_git_prompt_status)" '(main $)'
-git stash clear
+gstc
+gswc feature
+git init -q --bare "$work/remote.git"
+git remote add origin "$work/remote.git"
+gpsup -q
+expect "$(git rev-parse --abbrev-ref '@{u}')" origin/feature
+git branch develop
+git branch merged
+gbda
+expect "$(git branch --show-current)" feature
+expect "$(git branch --list merged)" ''
+git show-ref --verify --quiet refs/heads/develop
+gswm
+expect "$(git branch --show-current)" main
 git branch base
 git branch --set-upstream-to=base >/dev/null
 git commit --allow-empty -qm ahead
