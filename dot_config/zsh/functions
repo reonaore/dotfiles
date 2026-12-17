@@ -12,7 +12,7 @@ zle -N fzf-cdr
 bindkey '^U' fzf-cdr
 
 function fzf-history-selection() {
-  BUFFER=`history -n 1 | tac  | awk '!a[$0]++' | fzf --reverse --query "$LBUFFER"`
+  BUFFER=`fc -rln 1 | awk '!a[$0]++' | fzf --reverse --query "$LBUFFER"`
   CURSOR=$#BUFFER
   zle reset-prompt
 }

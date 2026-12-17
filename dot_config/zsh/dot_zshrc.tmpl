@@ -7,7 +7,15 @@ if [[ -n "$brew_bin" ]] && brew_env=$("$brew_bin" shellenv zsh) && brew_prefix=$
 fi
 unset brew_bin brew_env brew_prefix
 {{ end }}
-source $ZDOTDIR/zinit
+bindkey -v
+KEYTIMEOUT=10
+for key in '^[[A' '^[OA'; do
+  bindkey -M viins "$key" history-beginning-search-backward
+done
+for key in '^[[B' '^[OB'; do
+  bindkey -M viins "$key" history-beginning-search-forward
+done
+unset key
 
 # CDR settings
 if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]]; then
@@ -20,7 +28,7 @@ if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]
 fi
 
 # completion
-autoload -Uz compinit && compinit -C
+autoload -Uz compinit && compinit
 zstyle ':completion:*' completer _complete _correct
 zstyle ':completion:*' menu select interactive
 zstyle ':completion:*:rm:*' menu false
@@ -28,11 +36,6 @@ zstyle ':completion:*:default' list-colors
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.cache/zsh
-
-ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-ZSH_AUTOSUGGEST_MANUAL_REBIND=true
-ZSH_AUTOSUGGEST_STRATEGY=(history)
-ZSH_HIGHLIGHT_MAXLENGTH=256
 
 # History
 export HISTSIZE=1000
@@ -63,10 +66,24 @@ gi() {
   repo=$(ghq list | fzf --reverse --query="${1:-}" --select-1 --exit-0) || return
   cd "$(ghq root)/$repo"
 }
-# alias gsw='(){gb | fzf --reverse | cut -b 3- | xargs git switch}'
-unalias gsw 2>/dev/null
+alias g='git'
+alias ga='git add'
+alias gaa='git add --all'
+alias gb='git branch'
+alias gc='git commit -v'
+alias gcm='git commit -m'
+alias gco='git checkout'
+alias gd='git diff'
+alias gl='git pull'
+alias gp='git push'
+alias gst='git status'
+alias glog='git log --oneline --decorate --graph'
+
 gsw() {
-  gb | fzf --reverse --query="${1:-}" --select-1 --exit-0 | cut -b 3- | xargs git switch
+  local branch
+  branch=$(git for-each-ref --format='%(refname:lstrip=2)' refs/heads |
+    fzf --reverse --query="${1:-}" --select-1 --exit-0) || return
+  [[ -n "$branch" ]] && git switch -- "$branch"
 }
 
 alias pr='gh pr view -w'
@@ -89,3 +106,10 @@ eval "$(~/.local/bin/mise activate zsh)"
 
 source $ZDOTDIR/functions
 source $ZDOTDIR/profile
+
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
+ZSH_AUTOSUGGEST_MANUAL_REBIND=true
+ZSH_AUTOSUGGEST_STRATEGY=(history)
+if [[ -r "$ZDOTDIR/zsh-autosuggestions.zsh" ]]; then
+  source "$ZDOTDIR/zsh-autosuggestions.zsh"
+fi

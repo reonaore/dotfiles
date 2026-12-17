@@ -34,3 +34,22 @@ chsh -s "$(which zsh)"
 
 Restart the terminal (or run `exec zsh`) to load the configuration from
 `$ZDOTDIR`.
+
+## Zsh
+
+Chezmoi installs a checksum-pinned copy of `zsh-autosuggestions`, the only
+Zsh plugin. Shell startup requires no plugin downloads. Zsh provides vi
+editing, completion, and prefix history search with Up and Down. Use Ctrl-R
+for fuzzy history search and Ctrl-U for recent directories.
+
+The Git prompt shows the branch or detached commit, with `*` for unstaged
+changes, `+` for staged changes, `$` for a stash, and `%` for untracked files.
+Upstream status uses `=` when synchronized and `↑` or `↓` with commit counts
+when ahead or behind.
+
+### Migrating from Zinit
+
+Run `chezmoi apply` and restart Zsh with `exec zsh`. Check any custom
+`$ZDOTDIR/profile` for references to Zinit or removed Oh My Zsh aliases.
+After verifying the new shell, you can remove the unused `$ZDOTDIR/zinit`
+file and `~/.local/share/zinit` directory if no other configuration uses them.
