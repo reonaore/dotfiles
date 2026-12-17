@@ -75,6 +75,25 @@ done
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 cd "$work"
+() {
+  local CONTEXT=start BUFFER='gst  "a file" --help | no-such-cmd'
+  local -a region_highlight=('34 38 fg=8 memo=history-suggestion')
+  touch 'a file'
+  _input_highlight
+  expect "$region_highlight[2]" '0 3 fg=green memo=input-highlight'
+  expect "$region_highlight[3]" '5 13 fg=cyan,underline memo=input-highlight'
+  expect "$region_highlight[4]" '14 20 fg=yellow memo=input-highlight'
+  expect "$region_highlight[5]" '23 34 fg=red memo=input-highlight'
+  BUFFER='echo missing $(touch unexpected)'
+  _input_highlight
+  expect "${#region_highlight}" 2
+  expect "$region_highlight[2]" '0 4 fg=green memo=input-highlight'
+  [[ ! -e unexpected ]]
+  BUFFER='   '
+  _input_highlight
+  expect "$region_highlight" '34 38 fg=8 memo=history-suggestion'
+}
+
 git init -q -b main repo
 cd repo
 git config user.name Test
