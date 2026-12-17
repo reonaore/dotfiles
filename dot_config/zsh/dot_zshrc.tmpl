@@ -104,3 +104,10 @@ source $ZDOTDIR/profile
 if command -v lsd >/dev/null 2>&1; then
   alias ls='lsd'
 fi
+
+alias ll='ls -l'
+alias la='ls -a'
+
+if command -v ghostty >/dev/null 2>&1; then
+  alias ssh='ghostty +ssh --'
+fi
