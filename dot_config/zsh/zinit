@@ -31,7 +31,6 @@ zinit snippet "https://raw.githubusercontent.com/git/git/refs/heads/master/contr
 zinit snippet OMZP::common-aliases
 zinit snippet OMZL::git.zsh
 zinit snippet OMZP::git
-zinit ice wait; zinit snippet OMZP::tmux
 
 ZVM_INIT_MODE=sourcing
 zinit light "jeffreytse/zsh-vi-mode"
