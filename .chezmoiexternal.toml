@@ -1,4 +1,0 @@
-[".config/zsh/zsh-autosuggestions.zsh"]
-    type = "file"
-    url = "https://raw.githubusercontent.com/zsh-users/zsh-autosuggestions/85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5/zsh-autosuggestions.zsh"
-    checksum.sha256 = "eec7ba8f7a71414ace0ea0fab0908d005b24cf65d83b169c0ff97815d3cfc51a"

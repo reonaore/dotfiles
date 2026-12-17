@@ -106,10 +106,3 @@ eval "$(~/.local/bin/mise activate zsh)"
 
 source $ZDOTDIR/functions
 source $ZDOTDIR/profile
-
-ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-ZSH_AUTOSUGGEST_MANUAL_REBIND=true
-ZSH_AUTOSUGGEST_STRATEGY=(history)
-if [[ -r "$ZDOTDIR/zsh-autosuggestions.zsh" ]]; then
-  source "$ZDOTDIR/zsh-autosuggestions.zsh"
-fi

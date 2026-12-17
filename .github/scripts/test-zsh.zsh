@@ -9,7 +9,7 @@ expect() {
 }
 
 expect "${+functions[zinit]}" 0
-expect "${+functions[_zsh_autosuggest_start]}" 1
+expect "${+functions[_zsh_autosuggest_start]}" 0
 expect "${_comps[git]}" _git
 expect "$(bindkey -lL main)" 'bindkey -A viins main'
 expect "$(bindkey -M viins '^R')" '"^R" fzf-history-selection'

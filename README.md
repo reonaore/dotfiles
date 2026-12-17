@@ -37,8 +37,7 @@ Restart the terminal (or run `exec zsh`) to load the configuration from
 
 ## Zsh
 
-Chezmoi installs a checksum-pinned copy of `zsh-autosuggestions`, the only
-Zsh plugin. Shell startup requires no plugin downloads. Zsh provides vi
+This configuration uses no Zsh plugins. Zsh provides native vi
 editing, completion, and prefix history search with Up and Down. Use Ctrl-R
 for fuzzy history search and Ctrl-U for recent directories.
 
