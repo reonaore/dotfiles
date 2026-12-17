@@ -16,6 +16,40 @@ expect "$(bindkey -M viins '^R')" '"^R" fzf-history-selection'
 expect "$(bindkey -M viins '^U')" '"^U" fzf-cdr'
 expect "$(bindkey -M viins '^[[A')" '"^[[A" history-beginning-search-backward'
 expect "$(bindkey -M viins '^[[B')" '"^[[B" history-beginning-search-forward'
+expect "$(bindkey -M viins '^[[C')" '"^[[C" _history_suggestion_accept'
+expect "$(bindkey -M viins '^[OC')" '"^[OC" _history_suggestion_accept'
+
+# Exercise the redraw and acceptance hooks with isolated history and ZLE state.
+() {
+  fc -p -a
+  print -s 'echo older'
+  print -s 'echo [*] newest'
+  print -s 'unrelated'
+  local CONTEXT=start KEYMAP=viins BUFFER=e LBUFFER RBUFFER POSTDISPLAY
+  local -a region_highlight=('0 1 bold')
+  _history_suggestion_show
+  expect "$POSTDISPLAY" 'cho [*] newest'
+  BUFFER='echo [*'
+  _history_suggestion_show
+  expect "$POSTDISPLAY" '] newest'
+  LBUFFER=$BUFFER
+  _history_suggestion_accept
+  expect "$LBUFFER" 'echo [*] newest'
+  expect "$POSTDISPLAY" ''
+  expect "$region_highlight" '0 1 bold'
+  KEYMAP=vicmd
+  _history_suggestion_show
+  expect "$POSTDISPLAY" ''
+  KEYMAP=viins
+  RBUFFER='[*'
+  _history_suggestion_show
+  expect "$POSTDISPLAY" ''
+  RBUFFER=''
+  BUFFER='absent'
+  _history_suggestion_show
+  expect "$POSTDISPLAY" ''
+}
+
 expect "$aliases[gst]" 'git status'
 expect "$aliases[k]" kubectl
 expect "$aliases[gpf]" 'git push --force-with-lease --force-if-includes'

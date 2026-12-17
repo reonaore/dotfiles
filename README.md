@@ -41,6 +41,10 @@ This configuration uses no Zsh plugins. Zsh provides native vi
 editing, completion, and prefix history search with Up and Down. Use Ctrl-R
 for fuzzy history search and Ctrl-U for recent directories.
 
+In vi insert mode, typing at the end of the line shows a gray suggestion from
+the most recent matching history entry. Press Right Arrow to accept it without
+running the command, or Esc to dismiss it and enter vi command mode.
+
 The Git prompt shows the branch or detached commit, with `*` for unstaged
 changes, `+` for staged changes, `$` for a stash, and `%` for untracked files.
 Upstream status uses `=` when synchronized and `↑` or `↓` with commit counts
