@@ -38,8 +38,10 @@ Restart the terminal (or run `exec zsh`) to load the configuration from
 ## Zsh
 
 This configuration uses no Zsh plugins. Zsh provides native vi
-editing, completion, and prefix history search with Up and Down. Use Ctrl-R
-for fuzzy history search and Ctrl-U for recent directories.
+editing and completion. In insert mode, Ctrl-P recalls the previous command
+and Ctrl-N moves forward through history to the line you were editing.
+Up and Down search by prefix. Use Ctrl-R for fuzzy history search and Ctrl-U
+for recent directories.
 
 The cursor is a vertical bar in vi insert mode and a block in command mode.
 In vi insert mode, typing at the end of the line shows a gray suggestion from

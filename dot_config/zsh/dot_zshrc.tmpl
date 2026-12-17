@@ -9,6 +9,8 @@ unset brew_bin brew_env brew_prefix
 {{ end }}
 bindkey -v
 KEYTIMEOUT=10
+bindkey -M viins '^P' up-history
+bindkey -M viins '^N' down-history
 for key in '^[[A' '^[OA'; do
   bindkey -M viins "$key" history-beginning-search-backward
 done
