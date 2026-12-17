@@ -2,10 +2,6 @@
 
 set -euo pipefail
 
-if [ ! -d ~/.local/share/tmux/plugins/tpm ]; then
-    git clone https://github.com/tmux-plugins/tpm ~/.local/share/tmux/plugins/tpm
-fi
-
 if [ ! -d ~/.local/share/zinit/zinit.git ]; then
     git clone https://github.com/zdharma-continuum/zinit.git ~/.local/share/zinit/zinit.git
 fi
