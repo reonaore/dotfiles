@@ -50,6 +50,8 @@ PS1='[%B%F{cyan}%n%f%b@%m %B%F{green}%~%f%b %F{red}${_git_prompt_info}%f]
 # Alias
 alias vim='nvim'
 alias fzf='fzf-tmux -p 80% --border'
+alias ta='tmux attach-session'
+alias ts='tmux new-session -s'
 ghub() {
   local repo
   repo=$(ghq list | fzf --reverse --query="${1:-}" --select-1 --exit-0) || return
@@ -87,3 +89,7 @@ eval "$(~/.local/bin/mise activate zsh)"
 
 source $ZDOTDIR/functions
 source $ZDOTDIR/profile
+
+if command -v lsd >/dev/null 2>&1; then
+  alias ls='lsd'
+fi
