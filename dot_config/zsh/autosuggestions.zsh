@@ -21,8 +21,6 @@ _history_suggestion_accept() {
   if [[ -n $POSTDISPLAY && -z $RBUFFER ]]; then
     LBUFFER+=$POSTDISPLAY
     _history_suggestion_clear
-  elif [[ $KEYS == $'\x05' ]]; then  # Ctrl+E without a suggestion
-    zle .end-of-line
   else
     zle .vi-forward-char
   fi
@@ -31,6 +29,5 @@ _history_suggestion_accept() {
 add-zle-hook-widget line-pre-redraw _history_suggestion_show
 add-zle-hook-widget line-finish _history_suggestion_clear
 zle -N _history_suggestion_accept
-bindkey -M viins '^E' _history_suggestion_accept  # Ctrl+E
 bindkey -M viins '^[[C' _history_suggestion_accept  # Right Arrow (→)
 bindkey -M viins '^[OC' _history_suggestion_accept  # Right Arrow (→) in application cursor mode

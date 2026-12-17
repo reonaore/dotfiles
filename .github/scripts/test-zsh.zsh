@@ -28,7 +28,7 @@ expect "$(bindkey -M viins '^R')" '"^R" fzf-history-selection'
 expect "$(bindkey -M viins '^U')" '"^U" fzf-cdr'
 expect "$(bindkey -M viins '^[[A')" '"^[[A" history-beginning-search-backward'
 expect "$(bindkey -M viins '^[[B')" '"^[[B" history-beginning-search-forward'
-expect "$(bindkey -M viins '^E')" '"^E" _history_suggestion_accept'
+expect "$(bindkey -M viins '^E')" '"^E" end-of-line'
 expect "$(bindkey -M viins '^[[C')" '"^[[C" _history_suggestion_accept'
 expect "$(bindkey -M viins '^[OC')" '"^[OC" _history_suggestion_accept'
 
