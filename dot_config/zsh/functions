@@ -20,6 +20,12 @@ function fzf-history-selection() {
 zle -N fzf-history-selection
 bindkey '^R' fzf-history-selection  # Ctrl+R: search command history
 
+# Use the terminal palette for syntax colors. Debian installs bat as batcat.
+function _fzf_bat_preview {
+  local bat_cmd=${commands[bat]:-batcat}
+  print -r -- "line={2}; ${(q)bat_cmd} --theme=ansi --color=always $1 "'${line:+--highlight-line="$line"} -- {1}'
+}
+
 function find_in_files {
     local rg_prefix="rg --column --line-number --no-heading --color=always --smart-case "
     local initial_query="${*:-}"
@@ -27,7 +33,7 @@ function find_in_files {
         --bind "start:reload:$rg_prefix {q}" \
         --bind "change:reload:sleep 0.1; $rg_prefix {q} || true" \
         --delimiter : \
-        --preview 'bat --color=always {1} --highlight-line {2}' \
+        --preview "$(_fzf_bat_preview)" \
         --preview-window 'up,60%,border-bottom,+{2}+3/3,~3' \
         | awk -F':' '{print $1}'
 }
@@ -41,7 +47,7 @@ function find_file_by_name {
 
   fzf --ansi \
       --delimiter ':' \
-      --preview 'bat --style=numbers --color=always {1} --highlight-line {2}' \
+      --preview "$(_fzf_bat_preview --style=numbers)" \
       --preview-window 'right:60%' \
       --bind "change:reload:$rg_cmd {q} || true" \
       --bind "ctrl-f:reload:rg --files || true" \
