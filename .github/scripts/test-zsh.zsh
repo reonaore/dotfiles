@@ -36,6 +36,13 @@ print initial > tracked
 git add tracked
 git commit -qm initial
 expect "$(_git_prompt_status)" '(main)'
+gc! -qm amended
+print updated >> tracked
+gau
+gcn! -q
+expect "$(git log -1 --format=%s)" amended
+expect "$(git show HEAD:tracked)" $'initial\nupdated'
+expect "$aliases[gcp]" 'git cherry-pick'
 print staged >> tracked
 git add tracked
 print dirty >> tracked
