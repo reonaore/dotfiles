@@ -12,6 +12,9 @@ typeset -U path
 {{ if eq .chezmoi.os "darwin" }}
 export XDG_RUNTIME_DIR="$TMPDIR"
 {{ else if eq .chezmoi.os "linux" }}
+# Ubuntu's /etc/zsh/zshrc otherwise runs compinit before our lazy widgets.
+skip_global_compinit=1
+
 # if snap is available
 if command -v snap &> /dev/null; then
     path=("/snap/bin" $path)

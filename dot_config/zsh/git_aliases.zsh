@@ -77,6 +77,8 @@ gsw() {
 }
 
 alias pr='gh pr view -w'
+# Aliases are expanded before the first preexec hook activates mise.
+alias prr='gh pr ready'
 
 ghub() {
   local repo
