@@ -11,6 +11,17 @@ expect() {
 expect "${+functions[zinit]}" 0
 expect "${+functions[_zsh_autosuggest_start]}" 0
 expect "${_comps[git]}" _git
+# Exercise the regular terminal startup branch in a fresh shell without -c state.
+zsh -fic '
+  unset ZSH_EXECUTION_STRING
+  ZDOTDIR=$1
+  source "$ZDOTDIR/.zshrc"
+  (( ! ${+_comps} && ! ${+functions[mise]} )) || exit 1
+  [[ $widgets[expand-or-complete] == user:_lazy_completion ]] || exit 1
+  (( ${preexec_functions[(I)_mise_lazy_init]} )) || exit 1
+  _mise_lazy_init
+  (( ${+functions[mise]} && ! ${preexec_functions[(I)_mise_lazy_init]:-0} ))
+' zsh "$ZDOTDIR"
 expect "$(KEYMAP=main _vi_cursor)" $'\e[6 q'
 expect "$(KEYMAP=viins _vi_cursor)" $'\e[6 q'
 expect "$(KEYMAP=vicmd _vi_cursor)" $'\e[2 q'

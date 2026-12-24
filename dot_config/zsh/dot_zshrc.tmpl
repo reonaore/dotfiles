@@ -47,8 +47,23 @@ if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]
     zstyle ':chpwd:*' recent-dirs-file "$HOME/.cache/chpwd-recent-dirs"
 fi
 
-# completion
-autoload -Uz compinit && compinit
+# compinit replaces these widgets. Replay the first request with the new widget.
+autoload -Uz compinit
+if (( ${+ZSH_EXECUTION_STRING} )); then
+  compinit
+else
+  _lazy_completion() {
+    # Ignore insecure directories without prompting inside the line editor.
+    compinit -i || return
+    zle "$WIDGET" -- "$@"
+  }
+  for widget in complete-word delete-char-or-list expand-or-complete \
+      expand-or-complete-prefix list-choices menu-complete \
+      menu-expand-or-complete reverse-menu-complete; do
+    zle -N "$widget" _lazy_completion
+  done
+  unset widget
+fi
 zstyle ':completion:*' completer _complete _correct
 zstyle ':completion:*' menu select interactive
 zstyle ':completion:*:rm:*' menu false
@@ -94,7 +109,20 @@ alias ls='ls --color=auto'
 
 alias ff='find_in_files'
 
-eval "$(~/.local/bin/mise activate zsh)"
+if (( ${+ZSH_EXECUTION_STRING} )); then
+  eval "$(~/.local/bin/mise activate zsh)"
+else
+  # Make tools visible to ZLE before the first command activates mise.
+  path=("${MISE_DATA_DIR:-$XDG_DATA_HOME/mise}/shims" $path)
+  autoload -Uz add-zsh-hook
+  _mise_lazy_init() {
+    local activation
+    activation=$(~/.local/bin/mise activate zsh) || return 0
+    eval "$activation" || return 0
+    add-zsh-hook -d preexec _mise_lazy_init
+  }
+  add-zsh-hook preexec _mise_lazy_init
+fi
 
 source $ZDOTDIR/functions
 source "$ZDOTDIR/highlighting.zsh"
